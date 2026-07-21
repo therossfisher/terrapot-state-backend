@@ -14,7 +14,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "tfstate" {
-  bucket = "cloud-siem-tfstate-rossfisher-is-cool"
+  bucket = "terrapot-tfstate-rossfisher-is-cool"
 
   # No force_destroy — this bucket is NOT part of the destroy/apply cycle.
   # Deliberately harder to accidentally delete than the logs bucket.

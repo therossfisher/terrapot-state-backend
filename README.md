@@ -1,10 +1,10 @@
-# cloud-siem-state-backend
+# terrapot-state-backend
 
-Bootstrap infrastructure for Terraform remote state, used by [cloud-siem](https://github.com/therossfisher/cloud-siem).
+Bootstrap infrastructure for Terraform remote state, used by [terrapot](https://github.com/therossfisher/terrapot).
 
 ## What this creates
 
-One S3 bucket (`cloud-siem-tfstate-rossfisher-is-cool`) with:
+One S3 bucket (`terrapot-tfstate-rossfisher-is-cool`) with:
 - Versioning enabled (recover previous state if a bad apply corrupts it)
 - Server-side encryption (KMS)
 - All public access blocked
@@ -28,10 +28,10 @@ The bucket itself is durable in AWS regardless of this machine. If
 resources:
 
 ```bash
-terraform import aws_s3_bucket.tfstate cloud-siem-tfstate-rossfisher-is-cool
-terraform import aws_s3_bucket_versioning.tfstate cloud-siem-tfstate-rossfisher-is-cool
-terraform import aws_s3_bucket_server_side_encryption_configuration.tfstate cloud-siem-tfstate-rossfisher-is-cool
-terraform import aws_s3_bucket_public_access_block.tfstate cloud-siem-tfstate-rossfisher-is-cool
+terraform import aws_s3_bucket.tfstate terrapot-tfstate-rossfisher-is-cool
+terraform import aws_s3_bucket_versioning.tfstate terrapot-tfstate-rossfisher-is-cool
+terraform import aws_s3_bucket_server_side_encryption_configuration.tfstate terrapot-tfstate-rossfisher-is-cool
+terraform import aws_s3_bucket_public_access_block.tfstate terrapot-tfstate-rossfisher-is-cool
 ```
 
 Then run `terraform plan` and confirm it reports zero changes.
@@ -43,8 +43,8 @@ Add this to cloud-siem's Terraform config to point it at this bucket:
 ```hcl
 terraform {
   backend "s3" {
-    bucket       = "cloud-siem-tfstate-rossfisher-is-cool"
-    key          = "cloud-siem/terraform.tfstate"
+    bucket       = "terrapot-tfstate-rossfisher-is-cool"
+    key          = "terrapot/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
     use_lockfile = true
